@@ -47,8 +47,13 @@ lazy val subProjectsRefs: Seq[ProjectReference] = subProjects.map(projectToLocal
 lazy val root = (project in file("."))
   .settings(
     publish := {},
-    publishArtifact := false,
+    //publishArtifact := false,
     name := "stream-reactor",
+
+    // Disable Scaladoc generation
+    publishArtifact in (Compile, packageDoc) := false,
+    sources in (Compile, doc) := Seq.empty,
+    publishArtifact in packageDoc := false
   )
   .aggregate(
     subProjectsRefs: _*,
@@ -62,7 +67,8 @@ lazy val `test-utils` = (project in file("java-connectors/test-utils"))
         name := "test-utils",
         description := "Java utils for connector testing",
         libraryDependencies ++= javaCommonDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty
+        //publish / skip := true,
       ),
   )
   .configureAssembly(false)
@@ -76,7 +82,8 @@ lazy val `query-language` = (project in file("java-connectors/kafka-connect-quer
         name := "kafka-connect-query-language",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= Seq(cyclops, cyclopsPure, lombok),
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty
+        //publish / skip := true,
       ),
   )
   .configureAssembly(true)
@@ -92,7 +99,8 @@ lazy val `java-common` = (project in file("java-connectors/kafka-connect-common"
         name := "kafka-connect-java-common",
         description := "Common components from java",
         libraryDependencies ++= javaCommonDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty
+        //publish / skip := true,
       ),
   )
   .configureAssembly(false)
@@ -107,7 +115,8 @@ lazy val `sink-reporting` = (project in file("java-connectors/kafka-connect-sink
         name := "kafka-connect-sink-reporting",
         description := "Common reporting components from java",
         libraryDependencies ++= javaCommonDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty
+        //publish / skip := true,
       ),
   )
   .configureAssembly(false)
@@ -122,7 +131,8 @@ lazy val `gcp-common` = (project in file("java-connectors/kafka-connect-gcp-comm
         name := "kafka-connect-gcp-common",
         description := "GCP Commons Module",
         libraryDependencies ++= kafkaConnectGcpCommonDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty
+        //publish / skip := true,
       ),
   )
   .configureAssembly(true)
@@ -138,7 +148,8 @@ lazy val `sql-common` = (project in file("kafka-connect-sql-common"))
         name := "kafka-connect-sql-common",
         description := "Common SQL Components required by some connectors",
         libraryDependencies ++= sqlCommonDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty
+        //publish / skip := true,
       ),
   )
   .configureAssembly(true)
@@ -153,7 +164,8 @@ lazy val common = (project in file("kafka-connect-common"))
         name := "kafka-connect-common",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty
+       // publish / skip := true,
       ),
   )
   .configureAssembly(true)
@@ -168,7 +180,8 @@ lazy val `cloud-common` = (project in file("kafka-connect-cloud-common"))
         name := "kafka-connect-cloud-common",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectCloudCommonDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
           "zookeeper-.*\\.jar",
@@ -189,7 +202,8 @@ lazy val `aws-s3` = (project in file("kafka-connect-aws-s3"))
         name := "kafka-connect-aws-s3",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectCloudCommonDeps ++ kafkaConnectS3Deps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
           "zookeeper-.*\\.jar",
@@ -213,7 +227,8 @@ lazy val `azure-datalake` = (project in file("kafka-connect-azure-datalake"))
         name := "kafka-connect-azure-datalake",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectCloudCommonDeps ++ kafkaConnectAzureDatalakeDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
           "zookeeper-.*\\.jar",
@@ -238,7 +253,8 @@ lazy val `gcp-storage` = (project in file("kafka-connect-gcp-storage"))
         name := "kafka-connect-gcp-storage",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectCloudCommonDeps ++ kafkaConnectGcpStorageDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
           "zookeeper-.*\\.jar",
@@ -262,7 +278,8 @@ lazy val `azure-cosmosdb` = (project in file("kafka-connect-azure-cosmosdb"))
         name := "kafka-connect-azure-cosmosdb",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectAzureCosmosDbDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
           "zookeeper-.*\\.jar",
@@ -284,7 +301,8 @@ lazy val cassandra = (project in file("kafka-connect-cassandra"))
         name := "kafka-connect-cassandra",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectCassandraDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         FunctionalTest / baseDirectory := (LocalRootProject / baseDirectory).value,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
@@ -308,7 +326,8 @@ lazy val `cassandra-sink` = (project in file("kafka-connect-cassandra-sink"))
         name := "kafka-connect-cassandra-sink",
         description := "A Cassandra Sink Connector for Kafka Connect",
         libraryDependencies ++= (baseDeps ++ kafkaConnectCassandraSinkDeps),
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         FunctionalTest / baseDirectory := (LocalRootProject / baseDirectory).value,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
@@ -335,7 +354,8 @@ lazy val elastic6 = (project in file("kafka-connect-elastic6"))
         name := "kafka-connect-elastic6",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectElastic6Deps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         FunctionalTest / baseDirectory := (LocalRootProject / baseDirectory).value,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
@@ -360,7 +380,8 @@ lazy val elastic7 = (project in file("kafka-connect-elastic7"))
         name := "kafka-connect-elastic7",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectElastic7Deps,
-        publish / skip := true,
+        //publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
           "zookeeper-.*\\.jar",
@@ -384,7 +405,8 @@ lazy val http = (project in file("kafka-connect-http"))
         name := "kafka-connect-http",
         description := "Kafka Connect compatible connectors to move data between Kafka and http",
         libraryDependencies ++= baseDeps ++ kafkaConnectHttpDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
           "zookeeper-.*\\.jar",
@@ -408,7 +430,8 @@ lazy val influxdb = (project in file("kafka-connect-influxdb"))
         name := "kafka-connect-influxdb",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectInfluxDbDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
           "zookeeper-.*\\.jar",
@@ -430,7 +453,8 @@ lazy val jms = (project in file("kafka-connect-jms"))
         name := "kafka-connect-jms",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectJmsDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
           "zookeeper-.*\\.jar",
@@ -459,7 +483,8 @@ lazy val mqtt = (project in file("kafka-connect-mqtt"))
         name := "kafka-connect-mqtt",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectMqttDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
           "zookeeper-.*\\.jar",
@@ -482,7 +507,8 @@ lazy val ftp = (project in file("kafka-connect-ftp"))
         name := "kafka-connect-ftp",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectFtpDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
           "zookeeper-.*\\.jar",
@@ -505,7 +531,8 @@ lazy val mongodb = (project in file("kafka-connect-mongodb"))
         name := "kafka-connect-mongodb",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectMongoDbDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         FunctionalTest / baseDirectory := (LocalRootProject / baseDirectory).value,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
@@ -530,7 +557,8 @@ lazy val redis = (project in file("kafka-connect-redis"))
         name := "kafka-connect-redis",
         description := "Kafka Connect compatible connectors to move data between Kafka and popular data stores",
         libraryDependencies ++= baseDeps ++ kafkaConnectRedisDeps,
-        publish / skip := true,
+        sources in (Compile, doc) := Seq.empty,
+        //publish / skip := true,
         FunctionalTest / baseDirectory := (LocalRootProject / baseDirectory).value,
         packExcludeJars := Seq(
           "scala-.*\\.jar",
